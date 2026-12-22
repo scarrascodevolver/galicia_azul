@@ -279,6 +279,7 @@ svg { flex-shrink: 0; }
 }
 .route.on { border-color: var(--blue); }
 .route .num { width: 40px; height: 40px; border-radius: 12px; background: var(--blue-50); color: var(--blue-dark); display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: 0 0 auto; }
+.route .thumb { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; background: var(--blue-50); }
 .route .info { flex: 1; min-width: 0; }
 .route .cities { font-weight: 700; font-size: 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .route .cities svg { width: 16px; height: 16px; color: var(--blue); }

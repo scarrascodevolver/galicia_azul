@@ -41,10 +41,10 @@
 
   // Horarios y precios inventados para la maqueta
   var ROUTES = [
-    { id: 'coruna-lugo', from: 'coruna', to: 'lugo', mins: 90, price: 12, times: ['08:30', '12:00', '15:15', '17:30', '20:00'] },
-    { id: 'santiago-vigo', from: 'santiago', to: 'vigo', mins: 75, price: 9.5, img: 'img/vigo.jpg', times: ['07:45', '10:30', '13:00', '16:15', '19:30'] },
-    { id: 'ourense-pontevedra', from: 'ourense', to: 'pontevedra', mins: 80, price: 10, times: ['08:00', '11:15', '14:30', '18:00'] },
-    { id: 'coruna-santiago', from: 'coruna', to: 'santiago', mins: 60, price: 7, img: 'img/santiago.jpg', times: ['07:00', '09:00', '11:00', '14:00', '17:00', '21:00'] }
+    { id: 'coruna-lugo', from: 'coruna', to: 'lugo', mins: 90, price: 12, img: 'img/coruna.jpg', thumb: 'img/lugo.jpg', times: ['08:30', '12:00', '15:15', '17:30', '20:00'] },
+    { id: 'santiago-vigo', from: 'santiago', to: 'vigo', mins: 75, price: 9.5, img: 'img/vigo.jpg', thumb: 'img/vigo.jpg', times: ['07:45', '10:30', '13:00', '16:15', '19:30'] },
+    { id: 'ourense-pontevedra', from: 'ourense', to: 'pontevedra', mins: 80, price: 10, img: 'img/ourense.jpg', thumb: 'img/pontevedra.jpg', times: ['08:00', '11:15', '14:30', '18:00'] },
+    { id: 'coruna-santiago', from: 'coruna', to: 'santiago', mins: 60, price: 7, img: 'img/santiago.jpg', thumb: 'img/santiago.jpg', times: ['07:00', '09:00', '11:00', '14:00', '17:00', '21:00'] }
   ];
 
   // Festivales reales. Fechas y precios orientativos: confirmar siempre en la web oficial.
@@ -59,19 +59,19 @@
       id: 'resu', name: 'Resurrection Fest', date: '30 jun–3 jul 2027', place: 'Viveiro · Lugo',
       desc: 'El gran festival de rock y metal del norte, junto a la ría de Viveiro.',
       price: 'Desde 195 €', priceNote: 'abono 4 días, orientativo', url: 'https://www.resurrectionfest.es/',
-      art: 'rock', ico: 'guitar', route: 'coruna-lugo'
+      img: 'img/resurrection.jpg', route: 'coruna-lugo'
     },
     {
       id: 'ortigueira', name: 'Festival de Ortigueira', date: 'Julio 2027', place: 'Ortigueira · A Coruña',
       desc: 'Festival Internacional do Mundo Celta: folk frente al mar. Fechas por confirmar.',
       price: 'Entrada gratuita', priceNote: 'conciertos al aire libre', url: 'https://www.festivaldeortigueira.com/',
-      art: 'folk', ico: 'music', route: 'coruna-lugo'
+      img: 'img/ortigueira.jpg', route: 'coruna-lugo'
     },
     {
       id: 'portamerica', name: 'PortAmérica', date: 'Verano 2027', place: 'Caldas de Reis · Pontevedra',
       desc: 'Música y gastronomía en la carballeira de Caldas de Reis. Fechas por confirmar.',
       price: 'Por anunciar', priceNote: 'consulta la web oficial', url: 'https://www.portamerica.es/',
-      art: 'river', ico: 'wave', route: 'ourense-pontevedra'
+      img: 'img/caldas.jpg', route: 'ourense-pontevedra'
     }
   ];
 
@@ -90,7 +90,7 @@
   var view = $('view'), titleEl = $('title'), backBtn = $('backBtn'), brand = $('brand'), tabbar = $('tabbar');
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function eur(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+  function eur(n) { return n.toFixed(2).replace('.', ',') + '\u00a0€'; }
   function routeById(id) { return ROUTES.filter(function (r) { return r.id === id; })[0]; }
   function cityN(k) { return CITIES[k].n; }
   function dur(m) { var h = Math.floor(m / 60), r = m % 60; return (h ? h + ' h' : '') + (h && r ? ' ' : '') + (r ? r + ' min' : ''); }
@@ -127,9 +127,9 @@
 
   function routeRow(r, i) {
     return '<a class="route" href="#/ruta/' + r.id + '" data-route="' + r.id + '">' +
-      '<span class="num">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' +
+      '<img class="thumb" src="' + r.thumb + '" alt="" loading="lazy" width="56" height="56">' +
       '<span class="info"><span class="cities">' + cityN(r.from) + icon('arrow') + cityN(r.to) + '</span>' +
-      '<span>' + dur(r.mins) + ' aprox. · desde ' + eur(r.price) + '</span></span>' +
+      '<span>' + dur(r.mins) + ' · desde ' + eur(r.price) + '</span></span>' +
       '<span class="go">Ver</span></a>';
   }
 
@@ -287,7 +287,7 @@
         '<a class="btn ghost" href="#/chat">' + icon('chat') + ' Abrir el chat</a></div>' +
         '<div><div class="section-head"><h2>Preguntas frecuentes</h2></div><div class="faq">' +
         faqs.map(function (f) { return '<details><summary>' + f[0] + icon('chev') + '</summary><p>' + f[1] + '</p></details>'; }).join('') + '</div></div>' +
-        '<p class="credits"><strong>Créditos.</strong> Fotos de Wikimedia Commons: «Praia de Rodas – Illas Cíes», Mário José Martins (CC BY 2.0); «Santiago cathedral 2021», Fernando (CC BY-SA 4.0); «O Son do Camiño 2022», Imxavitooh (CC BY-SA 4.0); «Atardecer en la Ría de Vigo», Irena2705 (CC BY-SA 4.0). Mapa © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Maqueta de demostración: horarios, precios de bus y teléfono son ficticios.</p></div>'
+        '<p class="credits"><strong>Créditos.</strong> Fotos con licencia Creative Commons. Wikimedia Commons: «Praia de Rodas – Illas Cíes», Mário José Martins (CC BY 2.0); «Santiago cathedral 2021», Fernando (CC BY-SA 4.0); «O Son do Camiño 2022», Imxavitooh (CC BY-SA 4.0); «Atardecer en la Ría de Vigo», Irena2705 (CC BY-SA 4.0). Flickr: «Resurrection Fest 2013 – Trivium», resurrection.fest (CC BY-SA 2.0); «Concierto» (Ortigueira), k-naia (CC BY-SA 2.0); «Ponte de Segade (Caldas de Reis)», amaianos (CC BY 2.0); «1755-Torre de Hercules (Coruña)», jl.cernadas (CC BY 2.0); «Muralla Lugo», bidueiro (CC BY-SA 2.0); «Ourense – Puente Romano», JTRK (CC BY-SA 2.0); «Pontevedra-Peregrina tras la copa», juantiagues (CC BY-SA 2.0). Las fotos se han recortado y comprimido. Mapa © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Maqueta de demostración: horarios, precios de bus y teléfono son ficticios.</p></div>'
     };
   };
 
